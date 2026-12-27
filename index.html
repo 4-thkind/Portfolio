@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://portfolio.utkarshsingh72007.workers.dev/">
-    <meta property="og:title" content="Utkarsh Singh — AI Researcher & Developer">
+    <meta property="og:title" content="Utkarsh Singh: AI Researcher & Developer">
     <meta property="og:description"
         content="CS undergrad published at ICML(SCALE)2026, building practical AI systems and applied ML tools">
     <meta property="og:image" content="https://portfolio.utkarshsingh72007.workers.dev/assets/photo.jpg">
@@ -96,7 +96,7 @@
                             </p>
                             <p class="hero-bio">
                                 Published researcher at <strong>ICML 2026</strong> on Adaptive Termination in Agentic
-                                Multimodal RAG-> designing CMEGS, a claim-level grounding metric, and MIR, a principled
+                                Multimodal RAG, designing CMEGS, a claim level grounding metric, and MIR, a principled
                                 stopping criterion that tells a retrieval agent when it actually knows enough.
                             </p>
                         </div>
@@ -128,11 +128,11 @@
                 <div class="about-col">
                     <h2 class="section-title">About</h2>
                     <div class="hud-panel">
-                        <p>I'm a Second-year Computer Science Engineering (AI specialisation) undergrad at Maharaja
+                        <p>I'm a Second year Computer Science Engineering (AI specialisation) undergrad at Maharaja
                             Agrasen Institute of Technology, GGSIPU, holding a <strong>9.2 CGPA
                             </strong> alongside my worklife .</p>
                         <p>My work sits where ML meets systems: agentic AI, multimodal retrieval, and the layer
-                            underneath, including LLM inference performance, cache replacement, and accelerator-aware
+                            underneath, including LLM inference performance, cache replacement, and accelerator aware
                             design. Lately I’m most pulled toward the hard part of making models fast and cheap to run,
                             not just making them work.</p>
                         <p>I build things meant to survive contact with the real world, not just a notebook. That’s
@@ -147,7 +147,7 @@
                             <div class="edu-degree">B.Tech in Computer Science Engineering</div>
                             <div class="edu-spec">Specialisation in Artificial Intelligence</div>
                             <div class="edu-school">Maharaja Agrasen Institute of Technology, GGSIPU</div>
-                            <div class="edu-meta">New Delhi &middot; Aug 2025 – May 2029 &middot; 9.2 CGPA</div>
+                            <div class="edu-meta">New Delhi &middot; Aug 2025 to May 2029 &middot; 9.2 CGPA</div>
                         </div>
                         <div class="edu-item">
                             <div class="edu-degree">Class XII </div>
@@ -165,24 +165,71 @@
     <section class="section" id="research">
         <div class="container">
             <h2 class="section-title">Research</h2>
-            <div class="research-row">
+            <div class="research-row" role="region" aria-label="Research papers, scroll horizontally for more" tabindex="0">
                 <div class="research-card hud-panel">
                     <div class="research-badge">ICML 2026</div>
                     <h3 class="research-title">
-                        Adaptive Termination in Agentic Multimodal RAG via Cross-Model Evidence Grounding
+                        Adaptive Termination in Agentic Multimodal RAG via Cross Model Evidence Grounding
                     </h3>
-                    <p class="research-meta">International Conference on Machine Learning &mdash; ~26% global acceptance
-                        rate &mdash; Published as a first-year undergraduate</p>
+                    <p class="research-meta">International Conference on Machine Learning - SCALE &middot; Submission</p>
                     <p class="research-desc">
-                        Most retrieval-augmented systems retrieve greedily or stop arbitrarily, they don't know when
-                        they know enough. This paper introduces two contributions: <strong>CMEGS</strong> (Cross-Model
-                        Evidence Grounding Score), a claim-level grounding metric that measures whether retrieved
-                        evidence actually supports each assertion; and <strong>MIR</strong> (Minimum Information
-                        Requirement), a principled stopping criterion that gives a multimodal agentic RAG pipeline a
-                        mathematically grounded sense of sufficiency.
+                        Most retrieval augmented systems retrieve greedily or stop arbitrarily. This paper introduces
+                        <strong>CMEGS</strong> (Cross Model Evidence Grounding Score), a claim level metric that checks
+                        whether evidence supports each assertion, and <strong>MIR</strong> (Minimum Information
+                        Requirement), a principled stopping criterion that tells a multimodal retrieval agent when
+                        it knows enough.
                     </p>
                     <a href="assets/RESEARCH PAPER(CMEGS).pdf" target="_blank" class="hud-btn hud-btn--orange">Read
                         Paper &rarr;</a>
+                </div>
+                <div class="research-card hud-panel">
+                    <div class="research-badge">AAAI 2027 &middot; AI4TS</div>
+                    <h3 class="research-title">
+                        Dimensional Collapse in Time Series: Comparing Objectives, Measurements and Predictive Value
+                    </h3>
+                    <p class="research-meta">AAAI 2027 Workshop AI4TS &middot; Submission</p>
+                    <p class="research-desc">
+                        Does a lower dimensional representation mean lost information? This paper compares
+                        <strong>five learning objectives</strong> across 1,250 runs on five time series datasets.
+                        Probe accuracy can improve whether effective rank rises or falls. Early rank predicts
+                        held out configurations in only 13 of 25 objective and dataset pairs. <strong>Effective
+                        rank describes geometry</strong>; its predictive value depends on the objective and
+                        measurement protocol.
+                    </p>
+                    <a href="assets/dimensional-collapse-in-time-series.pdf" target="_blank" rel="noopener"
+                        class="hud-btn hud-btn--orange">Read Paper &rarr;</a>
+                </div>
+                <div class="research-card hud-panel">
+                    <div class="research-badge">AAAI 2027 &middot; MultiRobust</div>
+                    <h3 class="research-title">
+                        Feasibility Before Locality: Auditing Competing Objectives in Knowledge Editing
+                    </h3>
+                    <p class="research-meta">AAAI 2027 Workshop MultiRobust &middot; Submission</p>
+                    <p class="research-desc">
+                        A knowledge edit can preserve surrounding answers simply because it never changed the
+                        requested fact. This paper audits <strong>18 model conditions</strong> across dense models
+                        and mixtures of experts. Across 2,359 valid restored trials, one editor answers every
+                        target correctly but loses all 60 previously correct neighbor answers. The audit checks
+                        <strong>feasibility before retention</strong>, keeping failed and untested settings visible.
+                    </p>
+                    <a href="assets/feasibility-before-locality.pdf" target="_blank" rel="noopener"
+                        class="hud-btn hud-btn--orange">Read Paper &rarr;</a>
+                </div>
+                <div class="research-card hud-panel">
+                    <div class="research-badge">AAAI 2027 &middot; MultiRobust</div>
+                    <h3 class="research-title">
+                        When Does DiffBIR Beat the Input? A Multi Objective Audit Across Gaussian Blur Severities
+                    </h3>
+                    <p class="research-meta">AAAI 2027 Workshop MultiRobust &middot; Submission</p>
+                    <p class="research-desc">
+                        Restoring a blurred image can lose more detail than leaving it alone. This paper audits
+                        <strong>DiffBIR</strong> and its SwinIR cleaner across 1,399 images. At mild blur, the
+                        unchanged input leads the tested pipeline on three mean fidelity metrics; stronger blur
+                        changes the tradeoffs. The findings show why restoration needs an <strong>input
+                        baseline</strong> and evaluation at each severity.
+                    </p>
+                    <a href="assets/when-does-diffbir-beat-the-input.pdf" target="_blank" rel="noopener"
+                        class="hud-btn hud-btn--orange">Read Paper &rarr;</a>
                 </div>
                 <a href="https://openreview.net/profile?id=%7EUtkarsh_Singh3" target="_blank" rel="noopener"
                     class="research-draft-card" aria-label="View my OpenReview profile">
@@ -205,12 +252,12 @@
                             <h3 class="experience-role">AI &amp; Software Engineer Intern</h3>
                             <div class="experience-org">The Veritas &middot; Remote</div>
                         </div>
-                        <div class="experience-date">Oct 2026 &mdash; Present</div>
+                        <div class="experience-date">Oct 2026 to Present</div>
                     </div>
                     <ul class="experience-points">
                         <li>Shipping AI features and backend services across the product; currently building a
-                            real-time market data platform (BTC/USD, NSE India, news flow) for investor demos.</li>
-                        <li>Working across the full stack &mdash; backend APIs, databases, frontend and the AI models
+                            real time market data platform (BTC/USD, NSE India, news flow) for investor demos.</li>
+                        <li>Working across the full stack, backend APIs, databases, frontend and the AI models
                             powering investor insights.</li>
                     </ul>
                 </div>
@@ -221,12 +268,12 @@
                             <h3 class="experience-role">Ai Research Intern</h3>
                             <div class="experience-org">Maharaja Agrasen Institute of Technology &middot; Remote</div>
                         </div>
-                        <div class="experience-date">Jun 2026 &mdash; Present</div>
+                        <div class="experience-date">Jun 2026 to Present</div>
                     </div>
                     <ul class="experience-points">
                         <li>Working on multiple papers in parallel, from LLM inference systems to trustworthy medical
                             AI.</li>
-                        <li>Researching learned cache replacement for memory-bound LLM decoding on CPUs, across dense
+                        <li>Researching learned cache replacement for memory bound LLM decoding on CPUs, across dense
                             and MoE models.</li>
                         <li>Building VERA, a hallucination detector for radiology reports that checks attention against
                             claimed anatomy,<br> and drafting more LLM Research experimental papers</li>
@@ -250,12 +297,16 @@
                                 rel="noopener">KAVACH</a></h3>
                     </div>
                     <p class="project-desc">
-                        A defence-only risk manager for Indian D2C merchants, who lose 5 to 15% of gross margin to COD
-                        return abuse, coordinated rings and chargebacks. Abuse is invisible per-order, so KAVACH pairs a
-                        calibrated XGBoost return-risk scorer with NetworkX graph detection over shared phones, devices,
-                        VPAs and fuzzy-matched addresses. That catches structure a per-row model cannot see. Ring
-                        detection scored 0.889 precision at 1.000 recall on held-out data. Every decision ships with
-                        exact SHAP attributions and a SHA-256 hash-chained audit trail.
+                        An explainable risk manager for Indian D2C merchants, covering cash on delivery return
+                        abuse, coordinated order rings and chargeback disputes. Built a NetworkX graph over shared
+                        phones, devices, UPI IDs and fuzzy matched addresses to detect patterns across orders,
+                        alongside a calibrated XGBoost model that estimates return risk from prior history.
+                        Configurable rules turn those signals into allow, review, verification hold or block
+                        decisions, with SHAP explanations and a recorded human override. The console generates
+                        chargeback evidence packets and shows the cost of flagging legitimate customers. On
+                        80 held out synthetic orders, ring detection achieved 0.889 precision and 1.000 recall;
+                        return prediction reached 0.639 ROC AUC. The dashboard also reports the policy's estimated
+                        false positive cost of &#8377;7,401.
                     </p>
                     <div class="project-stack">
                         <code>Python</code><code>FastAPI</code><code>XGBoost</code><code>SHAP</code><code>NetworkX</code><code>Next.js</code>
@@ -264,26 +315,50 @@
 
                 <div class="project-card hud-panel">
                     <div class="project-top">
-                        <span class="project-label">Serverless PWA &middot; On-Device ML &middot; Delhi</span>
-                        <h3 class="project-name"><a href="https://github.com/4-thkind/DelhiJalNav" target="_blank"
-                                rel="noopener">DelhiJalNav</a></h3>
+                        <span class="project-label">Market Data &middot; Quant AI &middot; India</span>
+                        <h3 class="project-name"><a href="https://github.com/4-thkind/MarketPurge" target="_blank"
+                                rel="noopener">MarketPurge</a></h3>
                     </div>
                     <p class="project-desc">
-                        A flood-aware route planner that steers Delhi commuters around waterlogged underpasses.
-                        Candidate
-                        routes are checked against crowd-reported hotspots, where each report moves through a reported,
-                        corroborated, conflicted and stale evidence policy, so only a reviewed clear can unblock a
-                        route.
-                        YOLOv8n pothole detection and SegFormer water segmentation run on-device in the browser via ONNX
-                        Runtime Web, with an offline-safe IndexedDB outbox. AWS Bedrock drafts incident reports from
-                        Hindi, English or Hinglish text. 58/58 backend tests and 12/12 live smoke tests pass.
+                        A live market data terminal and Bitcoin forecaster built around a single in memory push hub.
+                        Bitstamp WebSocket BTC ticks and one minute candles, Binance crypto heatmaps with open interest
+                        and funding rates, polled NSE indices and NIFTY 50 heatmaps, and conditional GET RSS news
+                        from Indian and crypto desks all flow into one dashboard over <code>/ws</code> and
+                        <code>/api/snapshot</code>. Every tick carries its exchange timestamp so the header tracks
+                        real exchange to browser latency, typically 100 to 300 ms from India. Every minute, a Kronos
+                        foundation model forecasts the next 15 minutes of BTC candles, scores its own direction hit
+                        rate live on screen, and drives a paper trader with fees alongside a Claude analyst brief.
+                        Feed producers sit behind isolated async handlers, so swapping the unofficial NSE poller
+                        for a broker tick feed changes nothing downstream.
                     </p>
                     <div class="project-stack">
-                        <code>TypeScript</code><code>Python</code><code>AWS Lambda</code><code>DynamoDB</code><code>Bedrock</code><code>ONNX Runtime Web</code>
+                        <code>Python</code><code>FastAPI</code><code>WebSockets</code><code>Kronos</code><code>Claude</code><code>PyTorch</code><code>pandas</code>
                     </div>
                 </div>
 
-                <div class="project-card hud-panel project-card-wide">
+                <div class="project-card hud-panel">
+                    <div class="project-top">
+                        <span class="project-label">Civic Intelligence &middot; Edge AI &middot; India</span>
+                        <h3 class="project-name"><a href="https://github.com/4-thkind/Kestrel" target="_blank"
+                                rel="noopener">Kestrel</a></h3>
+                    </div>
+                    <p class="project-desc">
+                        A civic reporting and road hazard platform for Indian cities, connecting what citizens
+                        report, how officers respond, and whether a repair actually holds. Nearby complaints merge
+                        by category and distance; community evidence drives priority, public timelines track repairs,
+                        and citizen confirmations distinguish verified fixes from unconfirmed closures. Routing checks
+                        paths against open hazards. Built Kestrel Vision, a 13.7 MB MobileNetV3 model distilled from
+                        two CLIP teachers, to classify street photos, compare duplicate images and flag problems in
+                        repair photos directly in the browser. It scores 84.5% accuracy on 431 test photos, with
+                        confident suggestions reviewed by the user. The app supports multilingual report drafting,
+                        offline submission and YOLOv8n and SegFormer road scanning.
+                    </p>
+                    <div class="project-stack">
+                        <code>TypeScript</code><code>Python</code><code>PyTorch</code><code>CLIP</code><code>ONNX Runtime Web</code><code>AWS Lambda</code><code>DynamoDB</code>
+                    </div>
+                </div>
+
+                <div class="project-card hud-panel">
                     <div class="project-top">
                         <span class="project-label">Agentic AI &middot; Privacy &middot; India</span>
                         <h3 class="project-name"><a href="https://github.com/4-thkind/Netra-AI" target="_blank"
@@ -292,10 +367,10 @@
                     <p class="project-desc">
                         An AI growth copilot for Indian Kirana stores, 90% of a $600B+ grocery market running blind on
                         demand. The hard part is that naive market intelligence enables competitor surveillance and
-                        price collusion. So NETR&#256; enforces a five-layer privacy boundary: k-anonymity cohort gating
+                        price collusion. So NETR&#256; enforces a five layer privacy boundary: k anonymity cohort gating
                         (N&nbsp;&ge;&nbsp;10) with adaptive radius expansion, Laplace differential privacy, and an
-                        anti-reconstruction interceptor that blocks differencing attacks. Demand forecasting,
-                        non-collusive price benchmarking and credit scoring reach merchants over Soundbox audio,
+                        anti reconstruction interceptor that blocks differencing attacks. Demand forecasting,
+                        non collusive price benchmarking and credit scoring reach merchants over Soundbox audio,
                         WhatsApp and web in 7 Indic languages.
                     </p>
                     <div class="project-stack">
@@ -322,10 +397,10 @@
                 <div class="skill-group hud-panel">
                     <h4 class="skill-group-label">AI & Machine Learning</h4>
                     <div class="skill-tags">
-                        <span>Generative AI</span><span>Agentic AI</span><span>Multi-Agent Systems</span>
+                        <span>Generative AI</span><span>Agentic AI</span><span>Multi Agent Systems</span>
                         <span>RAG</span><span>Multimodal RAG</span><span>LLM Applications</span>
                         <span>Deep Learning</span><span>PyTorch</span><span>TensorFlow</span>
-                        <span>Transformers</span><span>Hugging Face</span><span>scikit-learn</span>
+                        <span>Transformers</span><span>Hugging Face</span><span>scikit learn</span>
                     </div>
                 </div>
 
@@ -393,8 +468,8 @@
                     <div class="achievement-meta">ICML 2026 &nbsp;&middot;&nbsp; Published Researcher</div>
                     <div class="achievement-body">
                         <h3 class="achievement-title">Published at International Conference on Machine Learning</h3>
-                        <p class="achievement-desc">Co-authored a paper accepted at ICML 2026; one of the most
-                            selective ML venues globally at ~26% acceptance rate. Published as a first-year
+                        <p class="achievement-desc">Co authored a paper accepted at ICML 2026; one of the most
+                            selective ML venues globally at ~26% acceptance rate. Published as a first year
                             undergraduate.</p>
                     </div>
                 </div>
@@ -402,10 +477,10 @@
                 <div class="achievement hud-panel">
                     <div class="achievement-meta">2026 &nbsp;&middot;&nbsp; National Hackathon</div>
                     <div class="achievement-body">
-                        <h3 class="achievement-title">Winner &mdash; Paytm Build for India AI Hackathon</h3>
-                        <p class="achievement-desc">Won the Paytm Build for India AI Hackathon, building NETR&#256;
-                            &mdash; an AI growth copilot for Indian Kirana merchants that delivers market intelligence
-                            under a five-layer privacy boundary, using k-anonymity cohort gating and differential
+                        <h3 class="achievement-title">Winner: Paytm Build for India AI Hackathon</h3>
+                        <p class="achievement-desc">Won the Paytm Build for India AI Hackathon, building NETR&#256;,
+                            an AI growth copilot for Indian Kirana merchants that delivers market intelligence
+                            under a five layer privacy boundary, using k anonymity cohort gating and differential
                             privacy to make competitor surveillance mathematically impossible.
                         </p>
                     </div>
