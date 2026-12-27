@@ -862,15 +862,45 @@ body::after {
 }
 
 /* ---------- RESEARCH ---------- */
+#research .container {
+    max-width: 1640px;
+}
+
+#research .section-title {
+    max-width: calc(var(--container) - 64px);
+    margin-left: auto;
+    margin-right: auto;
+}
+
 .research-row {
     display: flex;
     gap: 22px;
     align-items: stretch;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin: -8px;
+    padding: 8px 8px 22px;
+    scrollbar-color: var(--hud-orange) var(--hud-deep);
+    scrollbar-width: thin;
+}
+
+.research-row:focus-visible {
+    outline: 2px solid var(--hud-orange);
+    outline-offset: 4px;
 }
 
 .research-card {
-    flex: 1;
-    padding: 32px 30px;
+    flex: 0 0 380px;
+    max-width: calc(100% - 24px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 26px 24px;
+    scroll-snap-align: start;
+}
+
+.research-card .hud-btn {
+    margin-top: auto;
 }
 
 .research-badge {
@@ -901,6 +931,8 @@ body::after {
 }
 
 .research-desc {
+    font-size: 0.9rem;
+    line-height: 1.65;
     color: var(--body-text);
     margin-bottom: 22px;
 }
@@ -1371,8 +1403,6 @@ body::after {
     .skills-grid { grid-template-columns: 1fr; }
     .achievement { grid-template-columns: 1fr; gap: 12px; }
     .contact-items { grid-template-columns: 1fr; }
-    .research-row { flex-direction: column; }
-    .research-draft-card { width: 100%; flex-direction: row; }
 }
 
 @media (max-width: 780px) {
