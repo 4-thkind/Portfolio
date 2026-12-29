@@ -215,19 +215,13 @@
     onProgress();
 
     // ---------- WEB SLINGER ----------
-    // He behaves like he is pinned to the page, not to the viewport: as
-    // you scroll, the web pays out or reels in by exactly the distance
-    // scrolled, so he drifts with the content instead of reacting. Small
-    // scrolls barely move him. Only a large scroll carries him off the
-    // edge on his own. When scrolling stops he settles back to rest.
     const swinger = document.getElementById('swinger');
     const body    = document.getElementById('swingerBody');
 
     if (swinger && body && !respectsMotion) {
         const ENTER_DELAY = 500;   // stay away this long on load, ms
-        const SETTLE      = 420;   // scrolling counts as stopped after this, ms
+        const SETTLE      = 600;   // scrolling counts as stopped after this, ms
         const DROP_TIME   = 1100;  // time to settle back into place, ms
-        const ANCHOR_OFF  = 150;   // how far the anchor sits above the viewport, px
         const HANG_MIN    = 360;   // shortest resting web length, px
         const HANG_FIRST  = 445;   // opening entrance hangs a little lower
         // Deepest hang sits a little below the section-heading dashed rule.
@@ -258,24 +252,12 @@
         const LEFT   = 'assets/spidey-left.svg';
         [CLOSED, LEFT].forEach(function (src) { new Image().src = src; });
 
-        // How far the web may pay out: enough to carry him fully past the
-        // bottom edge (so scrolling up genuinely removes him from view),
-        // but no further, so the glide back is never absurdly long.
-        function maxLen() {
-            const anchorTop = swinger.getBoundingClientRect().top;
-            const spriteH   = body.offsetHeight || 120;
-            return Math.max(HANG + 120, window.innerHeight - anchorTop + spriteH + 40);
-        }
-
         let len = 0, from = 0, to = 0;
         let t0 = 0, dur = DROP_TIME, running = false;
-        let awake = false;
-        let stopTimer = null, lastY = window.scrollY;
+        let stopTimer = null;
+        let lastY = window.scrollY;
+        let stepFrame = null, bobFrame = null;
         let glancing = false;      // true while a look-around is playing
-
-        function ease(t) {
-            return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        }
 
         function paint() {
             swinger.style.setProperty('--line', len.toFixed(1) + 'px');
@@ -286,139 +268,81 @@
             return Math.abs(len - HANG) < 24;
         }
 
-        // A real spider does not glide down a thread at constant speed: it
-        // pays out a length, stops, pays out again. `crawl` maps linear
-        // time onto that stop-start rhythm, then overshoots slightly and
-        // rebounds so the thread reads as elastic.
-        function crawl(t) {
-            // Two beats: he lowers just enough to show his head, hangs
-            // there a moment (long enough for a blink), then drops the
-            // rest of the way in one smooth movement.
-            // The anchor sits above the viewport, so the first beat has to
-            // pay out enough web to bring his head into view before pausing.
-            const peek = Math.min(0.62, Math.max(0.15, (ANCHOR_OFF + 78) / HANG));
-            const PHASES = [
-                [0.00, 0.22, 0.00, peek],   // t range -> progress range
-                [0.22, 0.54, peek, peek],   // hold — the peek
-                [0.54, 1.00, peek, 1.00]    // smooth descent
-            ];
-            for (let i = 0; i < PHASES.length; i++) {
-                const [t0p, t1p, p0, p1] = PHASES[i];
-                if (t <= t1p || i === PHASES.length - 1) {
-                    if (p0 === p1) return p0;                 // holding still
-                    const local = (t - t0p) / (t1p - t0p);
-                    return p0 + (p1 - p0) * ease(Math.max(0, Math.min(1, local)));
-                }
-            }
-            return 1;
-        }
+        let bobT0 = 0;       // shared clock blends idle motion into the spring tail
 
-        // Inertia: the thread does not stop dead. Once the travel is
-        // essentially done it overshoots and oscillates in place, decaying
-        // to nothing — like a weight settling on an elastic line.
-        function rebound(t) {
-            if (t >= 1) return 0;
-            // Silent while gliding. Once he arrives the thread gives once,
-            // gently — a single soft overshoot and return, not a buzz.
-            if (t < 0.72) return 0;
-            const u = (t - 0.72) / 0.28;              // 0..1 across the tail
-            return Math.sin(u * Math.PI) * Math.pow(1 - u, 0.55);
+        function idleOffset(now) {
+            const e = Math.max(0, (now - bobT0) / 1000);
+            return Math.sin(e * 1.7) * 6 + Math.sin(e * 0.8) * 2;
         }
-
-        let bobT0 = 0;       // idle bob clock
-        let useCrawl = false; // stop-start shape (entrance only)
         let bobbing = false; // idle bob loop is running
 
         function step(now) {
+            if (!running) return;
             const t = Math.min((now - t0) / dur, 1);
-            // the first descent keeps the stop-start crawl; every later
-            // move is smooth and finishes with an inertia wobble
-            const shape = useCrawl ? crawl(t) : ease(t);
-            const travelled = from + (to - from) * shape;
-            // Overshoot follows the direction of travel, so a weight moving
-            // up carries past its stop and falls back, exactly as one moving
-            // down carries below and rises. Physics does not pick a side.
-            const dir   = to >= from ? 1 : -1;
-            const swing = Math.max(6, Math.min(14, Math.abs(to - from) * 0.055));
-            len = travelled + rebound(t) * swing * dir;
+            // One damped spring carries the approach directly into the rebound.
+            const spring = 1 - Math.exp(-8 * t) *
+                (Math.cos(12 * t) + (8 / 12) * Math.sin(12 * t));
+            const end = 1 - Math.exp(-8) * (Math.cos(12) + (8 / 12) * Math.sin(12));
+            const blend = Math.max(0, Math.min(1, (t - 0.55) / 0.45));
+            const idleWeight = blend * blend * (3 - 2 * blend);
+            len = from + (to - from) * (spring / end) + idleOffset(now) * idleWeight;
             paint();
             if (t < 1) {
-                requestAnimationFrame(step);
+                stepFrame = requestAnimationFrame(step);
             } else {
-                len = to;
-                target = to;
-                paint();
                 running = false;
-                bobT0 = now;
-                if (!bobbing) { bobbing = true; requestAnimationFrame(bob); }
+                if (!bobbing) { bobbing = true; bobFrame = requestAnimationFrame(bob); }
                 glanceAround();   // look around once he arrives
             }
         }
 
-        // while he just hangs there, breathe the thread a couple of pixels
+        // Continue the same slower idle phase already blended into the spring.
         function bob(now) {
             // stop the moment anything else takes over the thread
             if (running || !bobbing || !atRest()) { bobbing = false; return; }
-            const e = (now - bobT0) / 1000;
-            len = HANG + Math.sin(e * 1.6) * 2.4 + Math.sin(e * 0.7) * 1.2;
+            len = HANG + idleOffset(now);
             paint();
-            requestAnimationFrame(bob);
+            bobFrame = requestAnimationFrame(bob);
         }
 
-        function settleBack(crawling) {
-            useCrawl = !!crawling;
+        function settleBack() {
             rollHang();          // fresh resting height for this arrival
             from = len;
             to   = HANG;
-            dur  = crawling
-                ? Math.max(1900, Math.min(2600, 1400 + Math.abs(to - from) * 1.6))
-                : Math.max(900, Math.min(1500, 620 + Math.abs(to - from) * 1.1));
+            dur = Math.max(2600, Math.min(3600, 2300 + Math.abs(to - from) * 1.8));
             t0   = performance.now();
-            if (!running) { running = true; requestAnimationFrame(step); }
+            bobT0 = t0 + dur * 0.55;
+            if (!running) { running = true; stepFrame = requestAnimationFrame(step); }
         }
 
-        // While the page is moving he is simply carried with it — the web
-        // pays out or reels in by exactly the scroll delta. No easing runs
-        // during the scroll, which is what used to make it stutter. The one
-        // smooth glide + wobble happens only once scrolling stops.
-        let target = 0;
-
         window.addEventListener('scroll', function () {
-            const y  = window.scrollY;
-            const dy = y - lastY;
-            lastY = y;
-
-            if (!awake) return;
-
-            // cancel any settle or idle bob — the page is moving again
-            running  = false;
-            bobbing  = false;
+            const dy = window.scrollY - lastY;
+            lastY = window.scrollY;
+            clearTimeout(stopTimer);
+            cancelAnimationFrame(stepFrame);
+            cancelAnimationFrame(bobFrame);
+            running = false;
+            bobbing = false;
             glancing = false;
-
-            // He is pinned to the page: the web tracks the scroll exactly,
-            // so a small scroll nudges him a small amount and a long one
-            // carries him off the edge on its own. Nothing snaps.
-            target = Math.max(0, Math.min(maxLen(), target - dy));
-
-            len = target;
+            const maxLength = window.innerHeight - swinger.getBoundingClientRect().top +
+                (body.offsetHeight || 120) + 40;
+            len = Math.max(0, Math.min(maxLength, len - dy));
+            body.src = OPEN;
             paint();
 
-            clearTimeout(stopTimer);
             stopTimer = setTimeout(function () {
-                settleBack(false);   // one smooth glide, ending in a wobble
+                swinger.classList.add('visible');
+                settleBack();
             }, SETTLE);
         }, { passive: true });
 
         // ----- entrance -----
         paint();
-        setTimeout(function () {
-            awake = true;
+        stopTimer = setTimeout(function () {
             swinger.classList.add('visible');
-            settleBack(true);        // two-beat entrance: peek, blink, descend
+            settleBack();
 
-            // blink while he is hanging at the peek, before the drop
-            const peekAt = t0 + dur * 0.34;   // mid-way through the peek hold
-            const wait   = Math.max(0, peekAt - performance.now());
+            const wait = dur * 0.34;
             setTimeout(function () {
                 body.src = CLOSED;
                 setTimeout(function () { body.src = OPEN; }, 190);
