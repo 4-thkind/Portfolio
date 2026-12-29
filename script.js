@@ -1,6 +1,38 @@
 (function () {
     'use strict';
 
+    const favicon = document.querySelector('link[rel="icon"]');
+    const faviconFrames = new Image();
+    const faviconMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const faviconCanvas = document.createElement('canvas');
+    faviconCanvas.width = faviconCanvas.height = 32;
+    const faviconContext = faviconCanvas.getContext('2d');
+
+    if (favicon && faviconContext) {
+        faviconFrames.addEventListener('load', function () {
+            let frame = 0;
+            let previousTime = performance.now();
+            let elapsed = 0;
+            // Advance sequentially so browser delays never skip the return motion.
+            function animateFavicon(now) {
+                requestAnimationFrame(animateFavicon);
+                const delta = now - previousTime;
+                previousTime = now;
+                if (document.hidden || faviconMotion.matches) return;
+                elapsed += Math.min(delta, 1000 / 60);
+                if (elapsed < 1000 / 60 - 0.5) return;
+                elapsed = Math.max(0, elapsed - 1000 / 60);
+                faviconContext.clearRect(0, 0, 32, 32);
+                faviconContext.drawImage(faviconFrames,
+                    (frame % 32) * 64, Math.floor(frame / 32) * 64, 64, 64, 0, 0, 32, 32);
+                favicon.href = faviconCanvas.toDataURL('image/png');
+                frame = (frame + 1) % 480;
+            }
+            requestAnimationFrame(animateFavicon);
+        });
+        faviconFrames.src = 'assets/favicon-crt-frames.png?v=larger10';
+    }
+
     const themeToggle = document.getElementById('themeToggle');
     const html        = document.documentElement;
 
