@@ -256,11 +256,13 @@
         let t0 = 0, dur = DROP_TIME, running = false;
         let stopTimer = null;
         let lastY = window.scrollY;
-        let stepFrame = null, bobFrame = null;
+        let stepFrame = null, bobFrame = null, followFrame = null;
+        let followTarget = 0, followTime = 0;
         let glancing = false;      // true while a look-around is playing
 
         function paint() {
-            swinger.style.setProperty('--line', len.toFixed(1) + 'px');
+            swinger.style.setProperty('--line', len.toFixed(2) + 'px');
+            swinger.style.setProperty('--web-scale', (len / 1000).toFixed(6));
         }
 
         // is he close enough to his resting spot to count as "in place"?
@@ -315,6 +317,19 @@
             if (!running) { running = true; stepFrame = requestAnimationFrame(step); }
         }
 
+        function followScroll(now) {
+            const delta = Math.max(0, Math.min(100, now - followTime));
+            followTime = now;
+            len += (followTarget - len) * (1 - Math.exp(-delta / 45));
+            if (Math.abs(followTarget - len) < 0.05) {
+                len = followTarget;
+                followFrame = null;
+            } else {
+                followFrame = requestAnimationFrame(followScroll);
+            }
+            paint();
+        }
+
         window.addEventListener('scroll', function () {
             const dy = window.scrollY - lastY;
             lastY = window.scrollY;
@@ -326,27 +341,50 @@
             glancing = false;
             const maxLength = window.innerHeight - swinger.getBoundingClientRect().top +
                 (body.offsetHeight || 120) + 40;
-            len = Math.max(0, Math.min(maxLength, len - dy));
+            if (followFrame === null) {
+                followTarget = len;
+                followTime = performance.now();
+                followFrame = requestAnimationFrame(followScroll);
+            }
+            followTarget = Math.max(0, Math.min(maxLength, followTarget - dy));
             body.src = OPEN;
-            paint();
 
             stopTimer = setTimeout(function () {
+                cancelAnimationFrame(followFrame);
+                followFrame = null;
                 swinger.classList.add('visible');
                 settleBack();
             }, SETTLE);
         }, { passive: true });
 
-        // ----- entrance -----
+        // First load only: reveal the head below the navbar, blink, then descend.
+        function peekHead(now) {
+            const t = Math.min((now - t0) / 650, 1);
+            len = to * t * t * (3 - 2 * t);
+            paint();
+            if (t < 1) {
+                stepFrame = requestAnimationFrame(peekHead);
+                return;
+            }
+            running = false;
+            stopTimer = setTimeout(function () {
+                body.src = CLOSED;
+                stopTimer = setTimeout(function () {
+                    body.src = OPEN;
+                    stopTimer = setTimeout(settleBack, 180);
+                }, 180);
+            }, 140);
+        }
+
         paint();
         stopTimer = setTimeout(function () {
             swinger.classList.add('visible');
-            settleBack();
-
-            const wait = dur * 0.34;
-            setTimeout(function () {
-                body.src = CLOSED;
-                setTimeout(function () { body.src = OPEN; }, 190);
-            }, wait);
+            const spriteHeight = body.offsetHeight || 120;
+            to = Math.max(0, -swinger.getBoundingClientRect().top -
+                spriteHeight / 2 + navbar.offsetHeight);
+            t0 = performance.now();
+            running = true;
+            stepFrame = requestAnimationFrame(peekHead);
         }, ENTER_DELAY);
 
         // ----- idle behaviour -----

@@ -440,20 +440,26 @@ body::after {
     align-items: center;
     opacity: 0;
     transition: opacity 0.45s ease;
-    will-change: contents;
 }
 
 .swinger.visible { opacity: 1; }
 
 .swinger-line {
+    position: absolute;
+    top: 0;
     width: 3px;
-    height: var(--line, 0px);
+    height: 1000px;
+    transform: scaleY(var(--web-scale, 0));
+    transform-origin: top center;
+    will-change: transform;
     background: #c4c4c4;
     box-shadow: 0 0 5px rgba(255, 255, 255, 0.4);
 }
 
 .swinger-body {
     width: 78px;
+    transform: translateY(var(--line, 0px));
+    will-change: transform;
     display: block;
     margin-top: -2px;
     image-rendering: pixelated;
